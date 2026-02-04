@@ -1,0 +1,38 @@
+﻿/*弹窗样式*/
+.modal-body {
+    font-size: 1vw ;
+    border: 0.5px solid;
+}
+
+.bootstrap-table .fixed-table-container .table thead th {
+    vertical-align: middle; /*垂直居中*/
+}
+
+.table {
+    --bs-table-hover-color: #bff1df;
+    border-color: #51708f;
+    text-align: center;
+    color: white;
+}
+/*.table-responsive：这是 Bootstrap 提供的类，能让表格在小屏幕下可滚动。
+    但我们通过自定义 max-height 和 overflow-y: auto 来控制表格的高度和滚动行为。*/
+.table-responsive {
+    position: relative;
+    /*max-height: 400px;*/ /* 根据需要调整最大高度 */
+    /*overflow-y: auto;*/ /* 使内容区域可滚动 */
+}
+/*position: sticky; top: 0;：这是自定义的 CSS，用于将表头固定在页面顶部。
+    z-index: 1：确保标题在滚动的内容上方显示，防止内容覆盖表头。*/
+    .table > thead {
+        /*固定标题*/
+        position: sticky;
+        top: 8vh;
+        z-index: 1; /* 保证标题在内容之上 */
+
+        background: #0a3d2c;
+        color: white;
+    }
+
+.fixed-table-loading {
+    display: none;
+}

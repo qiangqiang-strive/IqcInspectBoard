@@ -1,0 +1,111 @@
+﻿@{
+    ViewData["Title"] = "IQC检验看板";
+}
+
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IQC检验看板</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />  <!-- 模态框依赖 -->
+    <link rel="stylesheet" href="~/css/HomeIndexStyle.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/HomeModal.css" asp-append-version="true" />
+
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- 标题容器 -->
+        <div class="title-container">
+            <h1 class="chart-title">IQC入料检验看板</h1>
+        </div>
+
+        <!-- 主图表容器 -->
+        <div class="main-charts-container">
+
+            <!-- 上方四个饼图容器 -->
+            <div class="top-charts-container">
+                <div class="label-panel">
+                    <span class="char">4</span>
+                    <span class="char">8</span>
+                    <span class="char">H</span>
+                    <span class="char">检</span>
+                    <span class="char">验</span>
+                    <span class="char">达</span>
+                    <span class="char">成</span>
+                    <span class="char">率</span>
+                </div>
+                <!-- EE检验达成率饼图 -->
+                <div class="top-chart-panel">
+                    <div id="eePieChart" class="chart-wrapper"></div>
+                </div>
+
+                <!-- ME检验达成率饼图 -->
+                <div class="top-chart-panel">
+                    <div id="mePieChart" class="chart-wrapper"></div>
+                </div>
+                <!-- PCB检验达成率饼图 -->
+                <div class="top-chart-panel">
+                    <div id="pcbPieChart" class="chart-wrapper"></div>
+                </div>
+                <!-- PACKING检验达成率饼图 -->
+                <div class="top-chart-panel">
+                    <div id="packingPieChart" class="chart-wrapper"></div>
+                </div>
+            </div>
+
+            <!-- 下方 超48H未检验大类（柱状图） && 批退率 trend chart（折线图）-->
+            <div class="bottom-charts-container">
+                <div class="label-panel">
+                    <span class="char">超</span>
+                    <span class="char">4</span>
+                    <span class="char">8</span>
+                    <span class="char">H</span>
+                    <span class="char">未</span>
+                    <span class="char">检</span>
+                    <span class="char">验</span>
+                </div>
+                <div class="bottom-chart-panel" onclick="GetBarModaldata()">
+                    <div id="uncheckedBarChart" class="chart-wrapper"></div>
+                </div>
+                <div class="label-panel">
+                    <span class="char">批</span>
+                    <span class="char">退</span>
+                    <span class="char">率</span>
+                </div>
+                <div class="bottom-chart-panel" onclick="GetLineModaldata()">
+                    <div id="rejectTrendChart" class="chart-wrapper"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static">
+        <!-- 模态框布局-->
+        <div class="modal-dialog" style="position: absolute; top: 4vh;left:10vw;">
+            <div class="modal-content" style="background:black;width: 80vw;">
+                <div class="modal-body">
+                    <table id="myTable1" class="table table-bordered"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚本引用 -->
+    <script src="~/js/homeIndex.js" asp-append-version="true"></script>
+    <script src="~/lib/echarts.min.js" asp-append-version="true"></script>
+    <script src="~/lib/moment.js" asp-append-version="true"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js" asp-append-version="true"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" asp-append-version="true"></script>  <!-- 模态框依赖 -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap-table.js" asp-append-version="true"></script>
+</body>
+</html>
+
+<!-- 自动生成的（ini）
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+-->

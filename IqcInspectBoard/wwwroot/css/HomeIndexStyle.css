@@ -1,0 +1,156 @@
+﻿/* 父容器样式 */
+/*rem 是相对于根元素的字体大小（通常是 <html> 标签）的单位。通过调整根元素的字体大小，可以在整个页面上保持一致的缩放比例。*/
+html, body {
+    margin: 0 !important; /* 移除默认外边距 */
+    padding: 0 !important; /* 移除默认内边距 */
+    height: 100%;
+    width: 100%;
+    font-size: 0.7vw; /* 视口宽度的 2% */
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+.container-fluid {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    /* 移除bootstrap 自动添加的样式（左右两侧的白框）*/
+    padding-right: var(--bs-gutter-x, .0rem);
+    padding-left: var(--bs-gutter-x, .0rem);
+    /*overflow: auto;*/ /* 显示滚动条 */
+}
+
+/* 标题容器样式 */
+.title-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(33,162,238);
+    border-bottom: 1px solid #add8e6;
+    height: 7vh;
+    min-height: 60px;
+    position: relative;
+    z-index: 100;
+    padding: 0 20px;
+}
+
+.chart-title {
+    color: #fff;
+    font-size: 3.2rem;
+    font-weight: 500;
+    margin: 0;
+    text-align: center;
+    flex-grow: 1;
+}
+
+/* 主图表容器 - 合并后的容器 */
+.main-charts-container {
+    display: flex;
+    flex-direction: column;
+    height: auto; /* 改为自动适应,通过下面top和bottom分别调整，更灵活 */
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.3vw;
+    gap: 0.5vh; /* 垂直方向的gap */
+    overflow: auto;
+    background-color: #0a1a2a;
+}
+
+/* 上方1个label容器和4个饼图容器
+（注意此时.top-charts-container，.bottom-charts-container高度布局是基于主图表容器
+（总高度由主图表.main-charts-container决定）） */
+.top-charts-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    width: 100%;
+    height: 50vh;
+    gap: 0.2vw; /* 水平方向的gap */
+    box-sizing: border-box;
+    padding: 0;
+    /* min-height: 350px; */
+}
+
+/* 四个饼图共享样式 */
+.top-chart-panel {
+    border: 1px solid #add8e6;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    width: 23.95vw;
+}
+
+
+/* 下方柱状图和折线图容器 */
+.bottom-charts-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    height: 42vh; /* 减去饼图容器高度 */
+    gap: 0.1vw; /* 水平方向的gap */
+    box-sizing: border-box;
+    padding: 0;
+    /*    grid-template-rows: repeat(1, 1fr);*/
+}
+
+.bottom-chart-panel {
+    border: 1px solid #add8e6;
+    border-radius: 6px;
+    padding: 0.1vw;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    width: 46.6vw;
+}
+
+/* 图表包装器 */
+.chart-wrapper {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 8px;
+    padding: 6px 0;
+    gap: 6px;
+}
+
+/*3个label共用样式*/
+.label-panel {
+    background-color: dodgerblue;
+    border: 1px solid #add8e6;
+    border-radius: 6px;
+    padding: 0.3vw;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    justify-content: center; /* 垂直居中 */
+    align-items: center; /* 水平居中 */
+    color: white; /* 设置字体颜色为白色 */
+    width: 2.6vw;
+}
+
+.char {
+    display: block; /* 每个字符单独一行 */
+    font-size: 2rem; /* 可以根据需要调整字体大小 */
+    text-align: center; /* 居中显示 */
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
